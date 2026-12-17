@@ -1,3 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Technical insights, Adobe Experience Platform architecture, MarTech engineering, and open-source projects.">
+<title>Adobe & MarTech Engineering | Technical Portfolio</title>
+
+<style>
+:root {
+    --navy: #10243e;
+    --blue: #245b91;
+    --teal: #12a89d;
+    --text: #26364a;
+    --muted: #68788a;
+    --background: #f5f8fc;
+    --white: #ffffff;
+    --border: #e4eaf1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--background);
+    line-height: 1.7;
+}
+
+a { text-decoration: none; }
+
+.container {
+    width: min(1080px, 90%);
+    margin: auto;
+}
+
+/* Navigation */
+nav {
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-content {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo span { color: var(--teal); }
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--teal); }
+
+/* Hero */
+.hero {
+    background: linear-gradient(120deg, #10243e, #1c4770);
+    color: white;
+    padding: 95px 0 85px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+    right: -100px;
+    top: -100px;
+    box-shadow: 0 0 0 45px rgba(255,255,255,0.035),
+                0 0 0 90px rgba(255,255,255,0.025);
+}
+
+.eyebrow {
+    color: #72ddd0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    max-width: 750px;
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.16;
+    margin-bottom: 22px;
+}
+
+.hero h1 span { color: #72ddd0; }
+
+.hero-description {
+    max-width: 700px;
+    color: #d8e4f0;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 21px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: var(--teal);
+    color: white;
+}
+
+.btn-secondary {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.btn:hover { opacity: 0.86; }
+
+/* Experience strip */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: -1px;
+}
+
+.stat {
+    background: white;
+    padding: 24px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: var(--blue);
+    font-size: 27px;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* General sections */
+section.content-section {
+    padding: 75px 0 15px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading .eyebrow {
+    color: var(--teal);
+    margin-bottom: 6px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* About */
+.about-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.about-card p + p { margin-top: 14px; }
+
+/* Expertise */
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.expertise-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 23px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.expertise-card:hover,
+.project-card:hover,
+.article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(25,50,80,0.08);
+}
+
+.expertise-card .number {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.expertise-card h3 {
+    color: var(--navy);
+    margin: 8px 0;
+    font-size: 18px;
+}
+
+.expertise-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Articles and projects */
+.article-grid, .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.article-card, .project-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 27px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.tag {
+    display: inline-block;
+    color: #087f78;
+    background: #e4f7f4;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.article-card h3, .project-card h3 {
+    color: var(--navy);
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.article-card p, .project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.text-link {
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 14px;
+}
+    
+.article-list {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 27px;
+}
+
+.article-row {
+    display: flex;
+    gap: 23px;
+    padding: 27px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.article-row:last-child {
+    border-bottom: none;
+}
+
+.article-number {
+    color: var(--teal);
+    font-size: 22px;
+    font-weight: 800;
+    min-width: 35px;
+    padding-top: 3px;
+}
+
+.article-content {
+    flex: 1;
+}
+
+.article-content h3 {
+    color: var(--navy);
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 5px 0 8px;
+}
+
+.article-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+@media(max-width: 600px) {
+    .article-list { padding: 0 16px; }
+    .article-row { gap: 12px; }
+    .article-content h3 { font-size: 16px; }
+}
+
+
+/* Contact */
+.contact {
+    background: var(--navy);
+    color: white;
+    border-radius: 13px;
+    padding: 38px;
+    margin-top: 75px;
+    margin-bottom: 65px;
+}
+
+.contact h2 { font-size: 27px; }
+.contact p {
+    color: #d4e0ed;
+    margin: 10px 0 20px;
+}
+
+.contact a { margin-right: 18px; }
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    .nav-content {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    .hero { padding: 65px 0; }
+    .stats { grid-template-columns: 1fr; gap: 0; }
+    .expertise-grid, .article-grid, .project-grid {
+        grid-template-columns: 1fr;
+    }
+    section.content-section { padding-top: 55px; }
+    .about-card, .contact { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="container nav-content">
+        <a class="logo" href="#">TECH<span>INSIGHTS.</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#articles">Articles</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Connect</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container">
+        <div class="eyebrow">Adobe Experience Platform · MarTech · Architecture</div>
+        <h1>Engineering better <span>digital experiences.</span></h1>
+        <p class="hero-description">
+            Sharing technical insights, real-world implementation experiences,
+            architecture perspectives, and open-source projects across the
+            Adobe ecosystem and digital experience technologies.
+        </p>
+        <div class="actions">
+            <a class="btn btn-primary" href="#articles">Explore Articles</a>
+            <a class="btn btn-secondary"
+               href="https://github.com/umasreey">Explore GitHub</a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat">
+            <strong>16+</strong>
+            <span>Years in IT</span>
+        </div>
+        <div class="stat">
+            <strong>10+</strong>
+            <span>Years in Adobe Ecosystem</span>
+        </div>
+        <div class="stat">
+            <strong>AEP</strong>
+            <span>Architecture & Engineering</span>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+
+<section class="content-section" id="about">
+    <div class="section-heading">
+        <div class="eyebrow">Introduction</div>
+        <h2>About</h2>
+        <p>Technology, architecture, and practical knowledge sharing.</p>
+    </div>
+    <div class="about-card">
+        <p>
+            Welcome! I'm an Adobe technology professional with over 16 years
+            of experience in IT, specializing in digital experience platforms,
+            MarTech architecture, and customer experience solutions.
+        </p>
+        <p>
+            My journey spans Adobe Experience Manager, Adobe Experience
+            Platform, Adobe Journey Optimizer, Customer Journey Analytics,
+            Adobe Target, Adobe Analytics, and Web SDK.
+        </p>
+        <p>
+            This website is a space to share practical implementation
+            experiences, technical explorations, architecture insights,
+            open-source projects, and lessons learned.
+        </p>
+    </div>
+</section>
+
+<section class="content-section" id="expertise">
+    <div class="section-heading">
+        <div class="eyebrow">What I work with</div>
+        <h2>Technical Expertise</h2>
+        <p>Key technologies and areas of exploration.</p>
+    </div>
+
+    <div class="expertise-grid">
+        <div class="expertise-card">
+            <div class="number">01 / PLATFORM</div>
+            <h3>Adobe Experience Platform</h3>
+            <p>Real-Time CDP, schemas, identities, datasets, dataflows, and integrations.</p>
+        </div>
+        <div class="expertise-card">
+            <div class="number">02 / ORCHESTRATION</div>
+            <h3>Adobe Journey Optimizer</h3>
+            <p>Customer journeys, decisioning, personalization, and activation.</p>
+        </div>
+        <div class="expertise-card">
+            <div class="number">03 / ANALYTICS</div>
+            <h3>Customer Journey Analytics</h3>
+            <p>Customer journey analysis, reporting, and data exploration.</p>
+        </div>
+        <div class="expertise-card">
+            <div class="number">04 / DATA COLLECTION</div>
+            <h3>Web SDK & Event Forwarding</h3>
+            <p>Event collection, server-side integrations, and conversion APIs.</p>
+        </div>
+        <div class="expertise-card">
+            <div class="number">05 / PERSONALIZATION</div>
+            <h3>Adobe Target & Analytics</h3>
+            <p>Personalization, experimentation, measurement, and optimization.</p>
+        </div>
+        <div class="expertise-card">
+            <div class="number">06 / ARCHITECTURE</div>
+            <h3>MarTech Architecture</h3>
+            <p>Scalable integrations, solution design, and digital experience engineering.</p>
+        </div>
+    </div>
+</section>
+
+<section class="content-section" id="articles">
+    <div class="section-heading">
+        <div class="eyebrow">Knowledge sharing</div>
+        <h2>Technical Articles</h2>
+        <p>Implementation guides, practical solutions, and lessons learned.</p>
+    </div>
+
+    <div class="article-grid">
+        <article class="article-card">
+            <span class="tag">Adobe Event Forwarding</span>
+            <h3>Implementing X (Twitter) Conversions API Using Adobe Experience Platform Event Forwarding</h3>
+            <p>
+                A practical implementation walkthrough covering extension
+                setup, authentication, identity handling, XDM paths, and
+                validation observations.
+            </p>
+            <span class="text-link">Experience League article coming soon</span>
+        </article>
+
+        <article class="article-card">
+            <span class="tag">Coming Soon</span>
+            <h3>More Adobe Engineering Insights</h3>
+            <p>
+                Exploring AEP, AJO, CJA, Web SDK, server-side integrations,
+                and real-world implementation challenges.
+            </p>
+            <span class="text-link">More articles coming soon</span>
+        </article>
+    </div>
+</section>
+
+
 <section class="content-section" id="articles">
     <div class="section-heading">
         <div class="eyebrow">Knowledge sharing</div>
@@ -51,3 +598,27 @@
 
     </div>
 </section>
+
+
+<section class="contact" id="contact">
+    <h2>Let's Connect</h2>
+    <p>
+        Interested in Adobe technologies, MarTech architecture,
+        digital experience engineering, or open-source collaboration?
+        Explore my work and connect.
+    </p>
+    <a class="btn btn-primary"
+       href="https://github.com/umasreey"
+       target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 · Technical Insights · Built with GitHub Pages
+    </div>
+</footer>
+
+</body>
+</html>
